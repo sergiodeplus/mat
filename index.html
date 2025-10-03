@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Estudo Interativo: Funções de 1º e 2º Grau</title>
+    <!-- Inclusão do Tailwind CSS para estilização -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Inclusão do Chart.js para os gráficos -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Inclusão da fonte Inter do Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet" />
+
+    <style>
+        /* Estilos personalizados para complementar o Tailwind CSS */
+        body {
+            font-family: "Inter", sans-serif;
+            scroll-behavior: smooth;
+        }
+        /* Container do gráfico para garantir responsividade */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 400px;
+            max-height: 50vh;
+        }
+        /* Estilo dos links de navegação secundária */
+        .secondary-nav-link {
+            transition: all 0.2s ease-in-out;
+        }
+        .secondary-nav-link.active {
+            color: #0891b2; /* Cor ciano para o link ativo */
+            border-bottom-color: #0891b2;
+        }
+        .secondary-nav-link:not(.active) {
+            border-bottom-color: transparent;
+        }
+        /* Estilo para os feedbacks de exercícios (correto/incorreto) */
+        .feedback {
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 0.375rem;
+            margin-top: 1rem;
+            display: none; /* Escondido por padrão */
+        }
+        .feedback-correct {
+            background-color: #dcfce7;
+            color: #166534;
+        }
+        .feedback-incorrect {
+            background-color: #fee2e2;
+            color: #991b1b;
+        }
+        /* Estilo customizado para os sliders */
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            background: #0891b2;
+            cursor: pointer;
+            border-radius: 50%;
+        }
+        .slider::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            background: #0891b2;
+            cursor: pointer;
+            border-radius: 50%;
+        }
+        /* Estilo para a navegação principal (abas de 1º e 2º Grau) */
+        .main-nav-link.active {
+            background-color: #0891b2;
+            color: white;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <header class="text-center mb-10">
+            <h1 class="text-4xl md:text-5xl font-bold text-slate-900">
+                Plano de Estudo Interativo
+            </h1>
+            <p class="mt-2 text-xl text-slate-600">
+                Funções de 1º e 2º Grau
+            </p>
+        </header>
+
+        <!-- Navegação Principal para alternar entre 1º e 2º Grau -->
+        <nav class="flex justify-center bg-slate-200 rounded-lg p-1 mb-12 max-w-md mx-auto">
+            <button data-target="content-1st-degree" class="main-nav-link w-1/2 py-2 px-4 rounded-md font-medium transition-colors">
+                Função do 1º Grau
+            </button>
+            <button data-target="content-2nd-degree" class="main-nav-link w-1/2 py-2 px-4 rounded-md font-medium transition-colors">
+                Função do 2º Grau
+            </button>
+        </nav>
+
+        <main>
+            <!-- =================================================================== -->
+            <!--                  CONTEÚDO DA FUNÇÃO DO 1º GRAU                      -->
+            <!-- =================================================================== -->
+            <div id="content-1st-degree" class="main-content-section">
+                <!-- Navegação Secundária (1º Grau) -->
+                <nav class="flex flex-wrap justify-center border-b border-slate-200 mb-12">
+                    <button data-target="explorador-1" class="secondary-nav-link text-lg font-medium py-3 px-4 md:px-6 border-b-2">Explorador</button>
+                    <button data-target="aplicacao-1" class="secondary-nav-link text-lg font-medium py-3 px-4 md:px-6 border-b-2">Aplicação Prática</button>
+                    <button data-target="raiz-1" class="secondary-nav-link text-lg font-medium py-3 px-4 md:px-6 border-b-2">Calculadora de Raiz</button>
+                    <button data-target="pratica-1" class="secondary-nav-link text-lg font-medium py-3 px-4 md:px-6 border-b-2">Pratique</button>
+                </nav>
+
+                <!-- Seção: Explorador (1º Grau) -->
+                <section id="explorador-1" class="content-section-1">
+                    <div class="text-center mb-8">
+                        <h2 class="text-3xl font-bold text-cyan-700">Explorador da Reta</h2>
+                        <p class="mt-2 text-lg text-slate-600">Altere os coeficientes 'a' e 'b' para ver como a reta se transforma.</p>
+                    </div>
+                    <div class="grid md:grid-cols-2 gap-8 items-center">
+                        <div class="bg-white p-6 rounded-lg shadow-md border border-slate-200">
+                            <div class="mb-6">
+                                <label for="sliderA-1" class="block font-medium text-slate-700 mb-1">Coeficiente Angular (a): <span id="valueA-1" class="font-bold text-cyan-600">1</span></label>
+                                <input id="sliderA-1" type="range" min="-10" max="10" value="1" step="0.5" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer slider" />
+                            </div>
+                            <div>
+                                <label for="sliderB-1" class="block font-medium text-slate-700 mb-1">Coeficiente Linear (b): <span id="valueB-1" class="font-bold text-cyan-600">2</span></label>
+                                <input id="sliderB-1" type="range" min="-10" max="10" value="2" step="1" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer slider" />
+                            </div>
+                            <div class="mt-8 p-4 bg-slate-100 rounded-lg">
+                                <p class="text-lg font-mono text-center mb-3">f(x) = <span id="funcEquation-1">1x + 2</span></p>
+                                <div id="funcDescription-1" class="text-center text-slate-700 space-y-1"></div>
+                            </div>
+                        </div>
+                        <div class="bg-white p-4 rounded-lg shadow-md border border-slate-200">
+                            <div class="chart-container"><canvas id="chart1stDegree"></canvas></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Seção: Aplicação Prática (1º Grau) -->
+                <section id="aplicacao-1" class="content-section-1 hidden">
+                    <div class="text-center mb-8">
+                        <h2 class="text-3xl font-bold text-cyan-700">Aplicação Prática: Corrida de Táxi</h2>
+                        <p class="mt-2 text-lg text-slate-600 max-w-3xl mx-auto">Uma empresa de táxi cobra "bandeirada" fixa de R$ 4,00 e mais R$ 2,50 por km. A função é <strong class="font-mono">f(x) = 2.5x + 4</strong>. Calcule o custo para diferentes distâncias.</p>
+                    </div>
+                    <div class="max-w-lg mx-auto bg-white p-8 rounded-lg shadow-md border border-slate-200">
+                        <div class="flex items-center gap-4">
+                            <input type="number" id="taxiDistancia" placeholder="Distância em km" class="flex-grow w-full px-4 py-2 border border-slate-300 rounded-md focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 outline-none" />
+                            <button id="taxiCalcular" class="bg-cyan-600 text-white font-bold py-2 px-6 rounded-md hover:bg-cyan-700 transition-colors">Calcular</button>
+                        </div>
+                        <div id="taxiResultado" class="mt-6 text-center text-2xl font-bold text-slate-700 min-h-[40px]"></div>
+                    </div>
+                </section>
+
+                <!-- Seção: Calculadora de Raiz (1º Grau) -->
+                <section id="raiz-1" class="content-section-1 hidden">
+                    <div class="text-center mb-8">
+                        <h2 class="text-3xl font-bold text-cyan-700">Calculadora de Raiz da Função</h2>
+                        <p class="mt-2 text-lg text-slate-600 max-w-3xl mx-auto">A raiz da função é o valor de 'x' que faz f(x) = 0. Use a fórmula <strong class="font-mono">x = -b / a</strong> para encontrar onde a reta cruza o eixo x.</p>
+                    </div>
+                    <div class="max-w-lg mx-auto bg-white p-8 rounded-lg shadow-md border border-slate-200">
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label for="raizA-1" class="block font-medium text-slate-700 mb-1">Coeficiente 'a'</label>
+                                <input type="number" id="raizA-1" placeholder="Ex: 2" class="w-full px-4 py-2 border border-slate-300 rounded-md focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 outline-none" />
+                            </div>
+                            <div>
+                                <label for="raizB-1" class="block font-medium text-slate-700 mb-1">Coeficiente 'b'</label>
+                                <input type="number" id="raizB-1" placeholder="Ex: -10" class="w-full px-4 py-2 border border-slate-300 rounded-md focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 outline-none" />
+                            </div>
+                        </div>
+                        <button id="raizCalcular-1" class="w-full mt-6 bg-cyan-600 text-white font-bold py-2 px-6 rounded-md hover:bg-cyan-700 transition-colors">Calcular Raiz</button>
+                        <div id="raizResultado-1" class="mt-6 text-center text-2xl font-bold text-slate-700 min-h-[40px]"></div>
+                    </div>
+                </section>
+
+                <!-- Seção: Pratique (1º Grau) -->
+                <section id="pratica-1" class="content-section-1 hidden">
+                    <div class="text-center mb-8">
+                        <h2 class="text-3xl font-bold text-cyan-700">Pratique Seus Conhecimentos</h2>
+                        <p class="mt-2 text-lg text-slate-600">Resolva os exercícios e verifique suas respostas.</p>
+                    </div>
+                    <div class="space-y-10 max-w-4xl mx-auto">
+                        <div class="bg-white p-6 rounded-lg shadow-md border border-slate-200">
+                            <p class="font-medium text-lg mb-4">Exercício 1: Identifique os coeficientes e a classificação da função <strong class="font-mono">f(x) = 10 - 2x</strong>.</p>
+                            <div class="grid sm:grid-cols-3 gap-4 items-end">
+                                <div>
+                                    <label for="ex1a-1" class="block text-sm font-medium">Coeficiente 'a'</label>
+                                    <input type="number" id="ex1a-1" class="mt-1 w-full p-2 border border-slate-300 rounded-md" />
+                                </div>
+                                <div>
+                                    <label for="ex1b-1" class="block text-sm font-medium">Coeficiente 'b'</label>
+                                    <input type="number" id="ex1b-1" class="mt-1 w-full p-2 border border-slate-300 rounded-md" />
+                                </div>
+                                <div>
+                                    <label for="ex1class-1" class="block text-sm font-medium">Classificação</label>
+                                    <select id="ex1class-1" class="mt-1 w-full p-2 border border-slate-300 rounded-md bg-white">
+                                        <option value="">Selecione...</option>
+                                        <option value="crescente">Crescente</option>
+                                        <option value="decrescente">Decrescente</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <button data-ex="1-1" class="verify-btn mt-4 bg-slate-600 text-white font-bold py-2 px-5 rounded-md hover:bg-slate-700">Verificar</button>
+                            <div id="feedback-ex1-1" class="feedback"></div>
+                        </div>
+                        <div class="bg-white p-6 rounded-lg shadow-md border border-slate-200">
+                            <p class="font-medium text-lg mb-4">Exercício 2: Para a função <strong class="font-mono">f(x) = -4x + 20</strong>, calcule o valor de f(5).</p>
+                            <div class="flex flex-wrap items-end gap-4">
+                                <div class="flex-grow">
+                                    <label for="ex2-1" class="block text-sm font-medium">f(5) = ?</label>
+                                    <input type="number" id="ex2-1" class="mt-1 w-full p-2 border border-slate-300 rounded-md" />
+                                </div>
+                                <button data-ex="2-1" class="verify-btn bg-slate-600 text-white font-bold py-2 px-5 rounded-md hover:bg-slate-700">Verificar</button>
+                            </div>
+                            <div id="feedback-ex2-1" class="feedback"></div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- =================================================================== -->
+            <!--                  CONTEÚDO DA FUNÇÃO DO 2º GRAU                      -->
+            <!-- =================================================================== -->
+            <div id="content-2nd-degree" class="main-content-section hidden">
+                <!-- Navegação Secundária (2º Grau) -->
+                <nav class="flex flex-wrap justify-center border-b border-slate-200 mb-12">
+                    <button data-target="explorador-2" class="secondary-nav-link text-lg font-medium py-3 px-4 md:px-6 border-b-2">Explorador</button>
+                    <button data-target="bhaskara-2" class="secondary-nav-link text-lg font-medium py-3 px-4 md:px-6 border-b-2">Calculadora Bhaskara</button>
+                    <button data-target="vertice-2" class="secondary-nav-link text-lg font-medium py-3 px-4 md:px-6 border-b-2">Análise do Vértice</button>
+                    <button data-target="pratica-2" class="secondary-nav-link text-lg font-medium py-3 px-4 md:px-6 border-b-2">Pratique</button>
+                </nav>
+
+                <!-- Seção: Explorador (2º Grau) -->
+                <section id="explorador-2" class="content-section-2">
+                    <div class="text-center mb-8">
+                        <h2 class="text-3xl font-bold text-cyan-700">Explorador da Parábola</h2>
+                        <p class="mt-2 text-lg text-slate-600">Altere os coeficientes 'a', 'b' e 'c' para ver como a parábola se transforma.</p>
+                    </div>
+                    <div class="grid md:grid-cols-2 gap-8 items-center">
+                        <div class="bg-white p-6 rounded-lg shadow-md border border-slate-200">
+                            <div class="mb-4">
+                                <label for="sliderA-2" class="block font-medium text-slate-700 mb-1">Coeficiente 'a': <span id="valueA-2" class="font-bold text-cyan-600">1</span></label>
+                                <input id="sliderA-2" type="range" min="-5" max="5" value="1" step="0.5" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer slider" />
+                            </div>
+                            <div class="mb-4">
+                                <label for="sliderB-2" class="block font-medium text-slate-700 mb-1">Coeficiente 'b': <span id="valueB-2" class="font-bold text-cyan-600">-6</span></label>
+                                <input id="sliderB-2" type="range" min="-10" max="10" value="-6" step="1" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer slider" />
+                            </div>
+                            <div>
+                                <label for="sliderC-2" class="block font-medium text-slate-700 mb-1">Coeficiente 'c': <span id="valueC-2" class="font-bold text-cyan-600">8</span></label>
+                                <input id="sliderC-2" type="range" min="-10" max="10" value="8" step="1" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer slider" />
+                            </div>
+                            <div class="mt-6 p-4 bg-slate-100 rounded-lg">
+                                <p class="text-lg font-mono text-center mb-3" id="funcEquation-2">f(x) = 1x² - 6x + 8</p>
+                                <div id="funcDescription-2" class="text-center text-slate-700 space-y-1"></div>
+                            </div>
+                        </div>
+                        <div class="bg-white p-4 rounded-lg shadow-md border border-slate-200">
+                            <div class="chart-container"><canvas id="chart2ndDegree"></canvas></div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Seção: Bhaskara (2º Grau) -->
+                <section id="bhaskara-2" class="content-section-2 hidden">
+                     <div class="text-center mb-8">
+                        <h2 class="text-3xl font-bold text-cyan-700">Calculadora de Raízes (Bhaskara)</h2>
+                        <p class="mt-2 text-lg text-slate-600 max-w-3xl mx-auto">Calcule o <strong>Delta (Δ = b² - 4ac)</strong> e as raízes (x' e x'') usando a fórmula de Bhaskara.</p>
+                    </div>
+                    <div class="max-w-lg mx-auto bg-white p-8 rounded-lg shadow-md border border-slate-200">
+                        <div class="grid grid-cols-3 gap-4">
+                            <div>
+                                <label for="bhaskaraA-2" class="block font-medium text-slate-700 mb-1">'a'</label>
+                                <input type="number" id="bhaskaraA-2" placeholder="Ex: 1" class="w-full px-4 py-2 border border-slate-300 rounded-md focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 outline-none" />
+                            </div>
+                             <div>
+                                <label for="bhaskaraB-2" class="block font-medium text-slate-700 mb-1">'b'</label>
+                                <input type="number" id="bhaskaraB-2" placeholder="Ex: -6" class="w-full px-4 py-2 border border-slate-300 rounded-md focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 outline-none" />
+                            </div>
+                             <div>
+                                <label for="bhaskaraC-2" class="block font-medium text-slate-700 mb-1">'c'</label>
+                                <input type="number" id="bhaskaraC-2" placeholder="Ex: 8" class="w-full px-4 py-2 border border-slate-300 rounded-md focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 outline-none" />
+                            </div>
+                        </div>
+                        <button id="bhaskaraCalcular-2" class="w-full mt-6 bg-cyan-600 text-white font-bold py-2 px-6 rounded-md hover:bg-cyan-700 transition-colors">Resolver Raízes</button>
+                        <div id="bhaskaraResultado-2" class="mt-6 p-4 bg-slate-100 rounded-lg text-left text-lg font-medium text-slate-700 min-h-[140px] flex flex-col justify-center">
+                           <p class="text-slate-500 text-center">Os resultados aparecerão aqui, passo a passo.</p>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Seção: Vértice (2º Grau) -->
+                <section id="vertice-2" class="content-section-2 hidden">
+                    <div class="text-center mb-8">
+                        <h2 class="text-3xl font-bold text-cyan-700">Análise e Coordenadas do Vértice</h2>
+                        <p class="mt-2 text-lg text-slate-600 max-w-3xl mx-auto">O vértice é o ponto de <strong>máximo</strong> (a &lt; 0) ou <strong>mínimo</strong> (a > 0) da parábola. Calcule suas coordenadas Xv e Yv.</p>
+                    </div>
+                    <div class="max-w-lg mx-auto bg-white p-8 rounded-lg shadow-md border border-slate-200">
+                        <div class="grid grid-cols-3 gap-4">
+                            <div>
+                                <label for="verticeA-2" class="block font-medium text-slate-700 mb-1">'a'</label>
+                                <input type="number" id="verticeA-2" placeholder="Ex: -1" class="w-full px-4 py-2 border border-slate-300 rounded-md focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 outline-none" />
+                            </div>
+                            <div>
+                                <label for="verticeB-2" class="block font-medium text-slate-700 mb-1">'b'</label>
+                                <input type="number" id="verticeB-2" placeholder="Ex: 2" class="w-full px-4 py-2 border border-slate-300 rounded-md focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 outline-none" />
+                            </div>
+                            <div>
+                                <label for="verticeC-2" class="block font-medium text-slate-700 mb-1">'c'</label>
+                                <input type="number" id="verticeC-2" placeholder="Ex: 3" class="w-full px-4 py-2 border border-slate-300 rounded-md focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 outline-none" />
+                            </div>
+                        </div>
+                         <button id="verticeCalcular-2" class="w-full mt-6 bg-cyan-600 text-white font-bold py-2 px-6 rounded-md hover:bg-cyan-700 transition-colors">Calcular Vértice</button>
+                        <div id="verticeResultado-2" class="mt-6 p-4 bg-slate-100 rounded-lg text-left text-lg font-medium text-slate-700 min-h-[120px] flex flex-col justify-center">
+                            <p class="text-slate-500 text-center">As coordenadas do Vértice aparecerão aqui.</p>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Seção: Pratique (2º Grau) -->
+                <section id="pratica-2" class="content-section-2 hidden">
+                     <div class="text-center mb-8">
+                        <h2 class="text-3xl font-bold text-cyan-700">Pratique Seus Conhecimentos</h2>
+                        <p class="mt-2 text-lg text-slate-600">Resolva os exercícios e verifique suas respostas.</p>
+                    </div>
+                     <div class="space-y-10 max-w-4xl mx-auto">
+                        <div class="bg-white p-6 rounded-lg shadow-md border border-slate-200">
+                             <p class="font-medium text-lg mb-4">Exercício 1: Para a função <strong class="font-mono">f(x) = x² - 6x + 8</strong>, quais são os coeficientes a, b e c?</p>
+                             <div class="grid sm:grid-cols-4 gap-4 items-end">
+                                <div>
+                                    <label for="ex1a-2" class="block text-sm font-medium">a:</label>
+                                    <input type="number" id="ex1a-2" class="mt-1 w-full p-2 border border-slate-300 rounded-md"/>
+                                </div>
+                                <div>
+                                    <label for="ex1b-2" class="block text-sm font-medium">b:</label>
+                                    <input type="number" id="ex1b-2" class="mt-1 w-full p-2 border border-slate-300 rounded-md"/>
+                                </div>
+                                <div>
+                                    <label for="ex1c-2" class="block text-sm font-medium">c:</label>
+                                    <input type="number" id="ex1c-2" class="mt-1 w-full p-2 border border-slate-300 rounded-md"/>
+                                </div>
+                                <button data-ex="1-2" class="verify-btn bg-slate-600 text-white font-bold py-2 px-5 rounded-md hover:bg-slate-700">Verificar</button>
+                             </div>
+                             <div id="feedback-ex1-2" class="feedback"></div>
+                         </div>
+                         <div class="bg-white p-6 rounded-lg shadow-md border border-slate-200">
+                             <p class="font-medium text-lg mb-4">Exercício 2: Para <strong class="font-mono">g(x) = 2x² + 4x - 6</strong>, encontre as raízes (x' e x''). Ordene da menor para a maior.</p>
+                             <div class="flex flex-wrap items-end gap-4">
+                                <div class="flex-grow">
+                                     <label for="ex2x1-2" class="block text-sm font-medium">Raiz x' (menor)</label>
+                                     <input type="number" id="ex2x1-2" class="mt-1 w-full p-2 border border-slate-300 rounded-md"/>
+                                </div>
+                                 <div class="flex-grow">
+                                     <label for="ex2x2-2" class="block text-sm font-medium">Raiz x'' (maior)</label>
+                                     <input type="number" id="ex2x2-2" class="mt-1 w-full p-2 border border-slate-300 rounded-md"/>
+                                </div>
+                                <button data-ex="2-2" class="verify-btn bg-slate-600 text-white font-bold py-2 px-5 rounded-md hover:bg-slate-700">Verificar</button>
+                             </div>
+                             <div id="feedback-ex2-2" class="feedback"></div>
+                         </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // --- LÓGICA DE NAVEGAÇÃO PRINCIPAL ---
+            const mainNavLinks = document.querySelectorAll('.main-nav-link');
+            const mainContentSections = document.querySelectorAll('.main-content-section');
+
+            mainNavLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    // Atualiza o estado ativo da navegação principal
+                    mainNavLinks.forEach(l => l.classList.remove('active'));
+                    link.classList.add('active');
+
+                    const targetId = link.getAttribute('data-target');
+                    
+                    // Mostra/Esconde o conteúdo principal (1º ou 2º grau)
+                    mainContentSections.forEach(section => {
+                        section.classList.toggle('hidden', section.id !== targetId);
+                    });
+
+                    // Ativa a primeira aba da navegação secundária do conteúdo que foi exibido
+                    const activeMainContent = document.getElementById(targetId);
+                    const firstSecondaryLink = activeMainContent.querySelector('.secondary-nav-link');
+                    if(firstSecondaryLink){
+                        firstSecondaryLink.click();
+                    }
+                });
+            });
+
+            // --- LÓGICA DE NAVEGAÇÃO SECUNDÁRIA ---
+            function setupSecondaryNavigation(containerSelector) {
+                const container = document.querySelector(containerSelector);
+                const navLinks = container.querySelectorAll('.secondary-nav-link');
+                const contentSections = container.querySelectorAll(containerSelector === '#content-1st-degree' ? '.content-section-1' : '.content-section-2');
+
+                navLinks.forEach(link => {
+                    link.addEventListener('click', () => {
+                        navLinks.forEach(l => l.classList.remove('active'));
+                        link.classList.add('active');
+
+                        const targetId = link.getAttribute('data-target');
+                        contentSections.forEach(section => {
+                            section.classList.toggle('hidden', section.id !== targetId);
+                        });
+                    });
+                });
+            }
+
+            setupSecondaryNavigation('#content-1st-degree');
+            setupSecondaryNavigation('#content-2nd-degree');
+            
+            // --- INICIALIZAÇÃO E LÓGICA DA FUNÇÃO DE 1º GRAU ---
+            function initFirstDegree() {
+                const container = document.getElementById('content-1st-degree');
+                if(!container) return;
+
+                const ctx = container.querySelector('#chart1stDegree').getContext('2d');
+                const chart = new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        labels: [],
+                        datasets: [
+                            { label: 'f(x)', data: [], borderColor: '#0891b2', borderWidth: 2, fill: false, tension: 0.1, pointRadius: 0 },
+                            { label: 'Raiz', data: [], backgroundColor: '#ef4444', pointRadius: 6, pointHoverRadius: 8, type: 'bubble' },
+                            { label: 'Intercepto Y', data: [], backgroundColor: '#3b82f6', pointRadius: 6, pointHoverRadius: 8, type: 'bubble' },
+                        ],
+                    },
+                    options: {
+                        responsive: true, maintainAspectRatio: false,
+                        scales: { x: { type: 'linear', position: 'bottom' }, y: {} },
+                        plugins: { legend: { display: false } }
+                    }
+                });
+
+                const sliderA = container.querySelector('#sliderA-1');
+                const sliderB = container.querySelector('#sliderB-1');
+                const valueA = container.querySelector('#valueA-1');
+                const valueB = container.querySelector('#valueB-1');
+                const funcEquation = container.querySelector('#funcEquation-1');
+                const funcDescription = container.querySelector('#funcDescription-1');
+
+                function updateChart1stDegree() {
+                    const a = parseFloat(sliderA.value);
+                    const b = parseFloat(sliderB.value);
+                    valueA.textContent = a;
+                    valueB.textContent = b;
+                    funcEquation.innerHTML = `${a}x ${b < 0 ? '-' : '+'} ${Math.abs(b)}`;
+
+                    const data = [];
+                    const labels = Array.from({length: 21}, (_, i) => i - 10);
+                    labels.forEach(x => data.push(a * x + b));
+
+                    chart.data.labels = labels;
+                    chart.data.datasets[0].data = data;
+                    
+                    let raiz = (a !== 0) ? -b / a : NaN;
+                    chart.data.datasets[1].data = !isNaN(raiz) ? [{ x: raiz, y: 0 }] : [];
+                    chart.data.datasets[2].data = [{ x: 0, y: b }];
+                    chart.update();
+
+                    let desc = '';
+                    if (a > 0) desc += '<p>A função é <strong class="text-green-600">CRESCENTE</strong>.</p>';
+                    else if (a < 0) desc += '<p>A função é <strong class="text-red-600">DECRESCENTE</strong>.</p>';
+                    else desc += '<p>A função é <strong class="text-gray-600">CONSTANTE</strong>.</p>';
+                    desc += `<p>Corta o eixo y em <strong class="text-blue-600">(0, ${b})</strong>.</p>`;
+                    if (!isNaN(raiz)) desc += `<p>A raiz é <strong class="text-red-600">x = ${raiz.toFixed(2)}</strong>.</p>`;
+                    funcDescription.innerHTML = desc;
+                }
+                
+                [sliderA, sliderB].forEach(s => s.addEventListener('input', updateChart1stDegree));
+                
+                // Calculadora de aplicação
+                container.querySelector('#taxiCalcular').addEventListener('click', () => {
+                    const dist = parseFloat(container.querySelector('#taxiDistancia').value);
+                    const resultEl = container.querySelector('#taxiResultado');
+                    if (!isNaN(dist) && dist >= 0) {
+                        resultEl.textContent = `Custo total: R$ ${(2.5 * dist + 4).toFixed(2)}`;
+                    } else {
+                        resultEl.textContent = "Distância inválida.";
+                    }
+                });
+
+                // Calculadora de raiz
+                container.querySelector('#raizCalcular-1').addEventListener('click', () => {
+                    const a = parseFloat(container.querySelector('#raizA-1').value);
+                    const b = parseFloat(container.querySelector('#raizB-1').value);
+                    const resultEl = container.querySelector('#raizResultado-1');
+                    if (isNaN(a) || isNaN(b)) { resultEl.textContent = "Insira a e b."; return; }
+                    if (a === 0) { resultEl.textContent = "'a' não pode ser 0."; return; }
+                    resultEl.textContent = `A raiz é x = ${(-b / a).toFixed(2)}`;
+                });
+
+                updateChart1stDegree();
+            }
+
+            // --- INICIALIZAÇÃO E LÓGICA DA FUNÇÃO DE 2º GRAU ---
+            function initSecondDegree() {
+                const container = document.getElementById('content-2nd-degree');
+                if(!container) return;
+
+                const ctx = container.querySelector('#chart2ndDegree').getContext('2d');
+                const chart = new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        labels: [],
+                        datasets: [
+                            { label: 'f(x)', data: [], borderColor: '#0891b2', borderWidth: 2, fill: false, tension: 0.1, pointRadius: 0 },
+                            { label: 'Raízes', data: [], backgroundColor: '#ef4444', pointRadius: 6, pointHoverRadius: 8, type: 'bubble' },
+                            { label: 'Vértice', data: [], backgroundColor: '#16a34a', pointRadius: 6, pointHoverRadius: 8, type: 'bubble' },
+                        ],
+                    },
+                     options: {
+                        responsive: true, maintainAspectRatio: false,
+                        scales: { x: { type: 'linear', position: 'bottom' }, y: {} },
+                        plugins: { legend: { display: false } }
+                    }
+                });
+
+                const sliderA = container.querySelector('#sliderA-2');
+                const sliderB = container.querySelector('#sliderB-2');
+                const sliderC = container.querySelector('#sliderC-2');
+                const valueA = container.querySelector('#valueA-2');
+                const valueB = container.querySelector('#valueB-2');
+                const valueC = container.querySelector('#valueC-2');
+                const funcEquation = container.querySelector('#funcEquation-2');
+                const funcDescription = container.querySelector('#funcDescription-2');
+
+                function updateChart2ndDegree() {
+                    let a = parseFloat(sliderA.value);
+                    if (a === 0) { a = 0.5; sliderA.value = 0.5; }
+                    const b = parseFloat(sliderB.value);
+                    const c = parseFloat(sliderC.value);
+
+                    valueA.textContent = a;
+                    valueB.textContent = b;
+                    valueC.textContent = c;
+                    funcEquation.innerHTML = `${a}x² ${b < 0 ? '-' : '+'} ${Math.abs(b)}x ${c < 0 ? '-' : '+'} ${Math.abs(c)}`;
+                    
+                    const data = [];
+                    const labels = Array.from({length: 41}, (_, i) => (i - 20) * 0.5);
+                    labels.forEach(x => data.push(a * x**2 + b * x + c));
+
+                    chart.data.labels = labels;
+                    chart.data.datasets[0].data = data;
+
+                    const delta = b**2 - 4 * a * c;
+                    const xv = -b / (2 * a);
+                    const yv = -delta / (4 * a);
+                    chart.data.datasets[2].data = [{ x: xv, y: yv }];
+
+                    let desc = `<p>Concavidade: <strong class="${a > 0 ? 'text-green-600' : 'text-red-600'}">${a > 0 ? 'Para Cima' : 'Para Baixo'}</strong></p>`;
+                    desc += `<p>Delta (Δ): <strong class="text-blue-600">${delta.toFixed(2)}</strong></p>`;
+                    
+                    const rootPoints = [];
+                    if (delta > 0) {
+                        const x1 = (-b + Math.sqrt(delta)) / (2 * a);
+                        const x2 = (-b - Math.sqrt(delta)) / (2 * a);
+                        rootPoints.push({ x: x1, y: 0 }, { x: x2, y: 0 });
+                        desc += `<p>Raízes: <strong class="text-red-600">x'=${x1.toFixed(2)}, x''=${x2.toFixed(2)}</strong></p>`;
+                    } else if (delta === 0) {
+                        const x1 = -b / (2 * a);
+                        rootPoints.push({ x: x1, y: 0 });
+                        desc += `<p>Raiz: <strong class="text-red-600">x' = x'' = ${x1.toFixed(2)}</strong></p>`;
+                    } else {
+                        desc += `<p>Raízes: <strong class="text-red-600">Não há raízes reais</strong></p>`;
+                    }
+                    chart.data.datasets[1].data = rootPoints;
+                    desc += `<p>Vértice: <strong class="text-green-600">(${xv.toFixed(2)}, ${yv.toFixed(2)})</strong></p>`;
+                    funcDescription.innerHTML = desc;
+                    chart.update();
+                }
+
+                [sliderA, sliderB, sliderC].forEach(s => s.addEventListener('input', updateChart2ndDegree));
+
+                // Calculadora Bhaskara
+                container.querySelector('#bhaskaraCalcular-2').addEventListener('click', () => {
+                    const a = parseFloat(container.querySelector('#bhaskaraA-2').value);
+                    const b = parseFloat(container.querySelector('#bhaskaraB-2').value);
+                    const c = parseFloat(container.querySelector('#bhaskaraC-2').value);
+                    const resultEl = container.querySelector('#bhaskaraResultado-2');
+                    if (isNaN(a) || isNaN(b) || isNaN(c)) { resultEl.innerHTML = "<p class='text-red-600'>Preencha todos os campos.</p>"; return; }
+                    if (a === 0) { resultEl.innerHTML = "<p class='text-red-600'>'a' não pode ser zero.</p>"; return; }
+                    
+                    const delta = b**2 - 4 * a * c;
+                    let html = `<p><strong>1. Delta (Δ):</strong> ${delta.toFixed(2)}</p>`;
+                    if (delta > 0) {
+                        const x1 = (-b + Math.sqrt(delta)) / (2 * a);
+                        const x2 = (-b - Math.sqrt(delta)) / (2 * a);
+                        html += `<p class="mt-2 text-green-700"><strong>Conclusão:</strong> Duas raízes reais.</p><p class="mt-2"><strong>2. Raízes:</strong> x'=${x1.toFixed(2)}, x''=${x2.toFixed(2)}</p>`;
+                    } else if (delta === 0) {
+                        html += `<p class="mt-2 text-yellow-700"><strong>Conclusão:</strong> Uma raiz real.</p><p class="mt-2"><strong>2. Raiz:</strong> x=${(-b / (2 * a)).toFixed(2)}</p>`;
+                    } else {
+                        html += `<p class="mt-2 text-red-700"><strong>Conclusão:</strong> Não há raízes reais.</p>`;
+                    }
+                    resultEl.innerHTML = html;
+                });
+
+                // Calculadora Vértice
+                container.querySelector('#verticeCalcular-2').addEventListener('click', () => {
+                    const a = parseFloat(container.querySelector('#verticeA-2').value);
+                    const b = parseFloat(container.querySelector('#verticeB-2').value);
+                    const c = parseFloat(container.querySelector('#verticeC-2').value);
+                    const resultEl = container.querySelector('#verticeResultado-2');
+                    if (isNaN(a) || isNaN(b) || isNaN(c)) { resultEl.innerHTML = "<p class='text-red-600'>Preencha todos os campos.</p>"; return; }
+                    if (a === 0) { resultEl.innerHTML = "<p class='text-red-600'>'a' não pode ser zero.</p>"; return; }
+
+                    const delta = b**2 - 4 * a * c;
+                    const xv = -b / (2 * a);
+                    const yv = -delta / (4 * a);
+                    resultEl.innerHTML = `
+                        <p><strong>X do Vértice (Xv):</strong> <strong class="text-cyan-600">${xv.toFixed(2)}</strong></p>
+                        <p class="mt-1"><strong>Y do Vértice (Yv):</strong> <strong class="text-cyan-600">${yv.toFixed(2)}</strong></p>
+                        <p class="mt-1"><strong>Ponto de ${a > 0 ? 'Mínimo' : 'Máximo'}:</strong> <strong class="text-cyan-600">(${xv.toFixed(2)}, ${yv.toFixed(2)})</strong></p>
+                    `;
+                });
+
+                updateChart2ndDegree();
+            }
+
+            // --- LÓGICA GERAL DE VERIFICAÇÃO DE EXERCÍCIOS ---
+            const answers = {
+                '1-1': { a: -2, b: 10, class: 'decrescente' },
+                '2-1': 0,
+                '1-2': { a: 1, b: -6, c: 8 },
+                '2-2': { x1: -3, x2: 1 },
+            };
+
+            document.querySelectorAll('.verify-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const exNum = btn.dataset.ex;
+                    const feedbackEl = document.getElementById(`feedback-ex${exNum}`);
+                    let isCorrect = false;
+
+                    if (exNum === '1-1') {
+                        const a = parseFloat(document.getElementById('ex1a-1').value);
+                        const b = parseFloat(document.getElementById('ex1b-1').value);
+                        const classification = document.getElementById('ex1class-1').value;
+                        isCorrect = a === answers['1-1'].a && b === answers['1-1'].b && classification === answers['1-1'].class;
+                    } else if (exNum === '2-1') {
+                        isCorrect = parseFloat(document.getElementById('ex2-1').value) === answers['2-1'];
+                    } else if (exNum === '1-2') {
+                         const a = parseFloat(document.getElementById('ex1a-2').value);
+                         const b = parseFloat(document.getElementById('ex1b-2').value);
+                         const c = parseFloat(document.getElementById('ex1c-2').value);
+                         isCorrect = a === answers['1-2'].a && b === answers['1-2'].b && c === answers['1-2'].c;
+                    } else if (exNum === '2-2') {
+                        const x1 = parseFloat(document.getElementById('ex2x1-2').value);
+                        const x2 = parseFloat(document.getElementById('ex2x2-2').value);
+                        isCorrect = x1 === answers['2-2'].x1 && x2 === answers['2-2'].x2;
+                    }
+
+                    feedbackEl.textContent = isCorrect ? 'Correto! Muito bem!' : 'Incorreto. Tente novamente!';
+                    feedbackEl.className = `feedback ${isCorrect ? 'feedback-correct' : 'feedback-incorrect'}`;
+                    feedbackEl.style.display = 'block';
+                });
+            });
+
+            // --- INICIALIZAÇÃO GERAL ---
+            initFirstDegree();
+            initSecondDegree();
+            // Ativa a primeira aba principal por padrão ao carregar a página
+            document.querySelector('.main-nav-link').click();
+        });
+    </script>
+</body>
+</html>
